@@ -10,10 +10,15 @@ services:
       - prometheus_data:/prometheus
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.prometheus.rule=Host(`prometheus.${HOMELAB_DOMAIN}`)"
-      - "traefik.http.routers.prometheus.entrypoints=websecure"
-      - "traefik.http.routers.prometheus.tls.certresolver=letsencrypt"
-      - "traefik.http.services.prometheus.loadbalancer.server.port=9090"
+      - "traefik.http.routers.prom-router.rule=Host(`prometheus.${HOMELAB_DOMAIN}`)"
+      - "traefik.http.routers.prom-router.entrypoints=websecure"
+      - "traefik.http.routers.prom-router.tls.certresolver=le"
+      - "traefik.http.services.prom.loadbalancer.server.port=9090"
+      - "traefik.http.routers.prom-router.service=prom"
+    extra_hosts:
+      - "authentik:${AUTHENTIK_IP}"
+      - "immich:${IMMICH_IP}"
+      - "traefik_external:${TRAEFIK_PUBLIC_IP}"
 
 volumes:
   prometheus_data:
