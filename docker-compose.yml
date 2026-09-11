@@ -18,7 +18,8 @@ services:
     extra_hosts:
       - "authentik:${AUTHENTIK_IP}"
       - "immich:${IMMICH_IP}"
-      - "traefik_external:${TRAEFIK_PUBLIC_IP}"
+      - "traefik_public:${TRAEFIK_PUBLIC_IP}"
+      - "internet_speed:${INTERNET_SPEED_IP}"
 
 volumes:
   prometheus_data:
