@@ -8,6 +8,8 @@ services:
     volumes:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       - prometheus_data:/prometheus
+    ports:
+      - 9090:9090
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.prom-router.rule=Host(`prometheus.${HOMELAB_DOMAIN}`)"
