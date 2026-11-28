@@ -15,7 +15,7 @@ jobs:
     with:
       deploy_host: ${{ vars.DEPLOY_HOST }}
       deploy_path: /home/md/prom-docker
-      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/md/prom-docker.git' }}
+      deploy_repository: ${{ vars.DEPLOY_REPOSITORY || 'https://gitea.{HOMELAB_DOMAIN}/home/prom-docker.git' }}
       deploy_branch: main
       deploy_user: deploy
       health_urls: http://${{ vars.DEPLOY_HOST }}:9090/-/ready
