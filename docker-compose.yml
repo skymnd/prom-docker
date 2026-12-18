@@ -37,6 +37,8 @@ services:
       - "adguard:${ADGUARD_IP}"
       - "wgdashboard:${WGDASHBOARD_IP}"
       - "jellyfin:${JELLYFIN_IP}"
+      - "truenas:${TRUENAS_IP}"
+      - "truenas-backup:${TRUENAS_BACKUP_IP}"
 
 volumes:
   prometheus_data:
