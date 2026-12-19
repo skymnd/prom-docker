@@ -22,6 +22,7 @@ services:
       - "immich:${IMMICH_IP}"
       - "traefik_public:${TRAEFIK_PUBLIC_IP}"
       - "internet_speed:${INTERNET_SPEED_IP}"
+      - "ntfy:${NTFY_IP}"
 
   blackbox-exporter:
     image: prom/blackbox-exporter:v0.30.0@sha256:c08ac4a5a4d9f8b915690eefbb317e826ab86f44f2a81e0115a7d49acf36cbc8

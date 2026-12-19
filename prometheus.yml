@@ -39,6 +39,10 @@ scrape_configs:
     static_configs:
       - targets: ["internet_speed:8000"]
 
+  - job_name: 'ntfy'
+    static_configs:
+      - targets: ["ntfy:9091"]
+  
   - job_name: vaultwarden
     metrics_path: /probe
     params:
