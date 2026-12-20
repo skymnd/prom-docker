@@ -18,6 +18,10 @@ scrape_configs:
   - job_name: 'grafana'
     static_configs:
       - targets: ['grafana:3000']
+  
+  - job_name: 'coder'
+    static_configs:
+      - targets: ['coder:2112']
 
   - job_name: 'authentik'
     static_configs:
