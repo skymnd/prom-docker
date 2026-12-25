@@ -23,6 +23,10 @@ scrape_configs:
     static_configs:
       - targets: ['coder:2112']
 
+  - job_name: 'litellm'
+    static_configs:
+      - targets: ['litellm:4001']
+
   - job_name: 'authentik'
     static_configs:
       - targets: ["authentik:9300"]
