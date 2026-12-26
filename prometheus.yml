@@ -37,15 +37,15 @@ scrape_configs:
 
   - job_name: 'crowdsec'
     static_configs:
-      - targets: ["traefik_public:6060"]
+      - targets: ["traefik-public:6060"]
 
-  - job_name: 'traefik_public'
+  - job_name: 'traefik-public'
     static_configs:
-      - targets: ["traefik_public:8080"]
+      - targets: ["traefik-public:8080"]
 
-  - job_name: 'internet_speed'
+  - job_name: 'internet-speed'
     static_configs:
-      - targets: ["internet_speed:8000"]
+      - targets: ["internet-speed:8000"]
 
   - job_name: 'ntfy'
     static_configs:

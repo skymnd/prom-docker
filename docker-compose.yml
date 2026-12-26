@@ -17,12 +17,10 @@ services:
       - "traefik.http.routers.prom-router.tls.certresolver=le"
       - "traefik.http.services.prom.loadbalancer.server.port=9090"
       - "traefik.http.routers.prom-router.service=prom"
-    extra_hosts:
-      - "authentik:${AUTHENTIK_IP}"
-      - "immich:${IMMICH_IP}"
-      - "traefik_public:${TRAEFIK_PUBLIC_IP}"
-      - "internet_speed:${INTERNET_SPEED_IP}"
-      - "ntfy:${NTFY_IP}"
+    # Short names in prometheus.yml (authentik, immich, ...) resolve through
+    # AdGuard rewrites such as authentik.home.arpa.
+    dns_search:
+      - home.arpa
 
   blackbox-exporter:
     image: prom/blackbox-exporter:v0.30.0@sha256:c08ac4a5a4d9f8b915690eefbb317e826ab86f44f2a81e0115a7d49acf36cbc8
@@ -34,12 +32,8 @@ services:
       - ./blackbox:/etc/blackbox_exporter:ro
     networks:
       - proxy
-    extra_hosts:
-      - "adguard:${ADGUARD_IP}"
-      - "wgdashboard:${WGDASHBOARD_IP}"
-      - "jellyfin:${JELLYFIN_IP}"
-      - "truenas:${TRUENAS_IP}"
-      - "truenas-backup:${TRUENAS_BACKUP_IP}"
+    dns_search:
+      - home.arpa
 
 volumes:
   prometheus_data:
